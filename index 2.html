@@ -1,0 +1,235 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>My Finance</title>
+<meta name="claude:search" content="My Finance: особистий облік доходів і витрат українською. Бюджет із перенесенням залишку, додавання чеків із тексту, пошук покупок, діаграми та резервні копії.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<style>
+@import url(https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap);
+:root{--bg:#e8f3f1;--card:#fff;--ink:#12333a;--a:#0f5c63;--y:#ffd23f;--bad:#d6335c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c2025;--card:#163138;--ink:#e6f4f1;--a:#3fb8af;--bad:#ff7a98;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c2025;--card:#163138;--ink:#e6f4f1;--a:#3fb8af;--bad:#ff7a98;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:16px;max-width:85%;white-space:pre-line}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px ui-rounded,-apple-system,sans-serif;padding:0 14px 150px}
+section{background:var(--card);border-radius:16px;padding:14px;margin:12px 0}
+h1{font-size:22px}h2{font-size:17px;margin:0 0 8px}
+.r{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #8886}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid #8888;border-radius:10px;padding:10px;box-sizing:border-box;max-width:100%}
+input,select,textarea{width:100%;margin:3px 0}button{background:var(--a);color:#fff;border:0}button.s{background:none;color:var(--a);padding:6px}
+.big{font-size:40px;font-weight:800}.bar{height:10px;border-radius:5px;background:#8883;overflow:hidden}.bar i{display:block;height:100%}
+.warn{border:2px solid var(--y)}small{opacity:.7}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:var(--ink);font-size:12px;padding:6px 0}nav .on{color:var(--a);font-weight:800}
+#plus{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:30px;font-size:32px;background:var(--y);color:#12333a}
+
+:root{--bg:#f3efff;--ink:#27174d;--a:#6c3bf4}
+body{font-family:Nunito,ui-rounded,-apple-system,sans-serif;font-weight:500}
+h1{font-size:30px;font-weight:900;color:var(--a)}h2{font-weight:900}
+section{border-radius:24px;box-shadow:0 8px 22px color-mix(in srgb,var(--g1) 14%,transparent)}
+button{border-radius:16px;font-weight:900;background:linear-gradient(120deg,var(--g1),var(--g2))}
+button.s{background:none}
+input,select,textarea{border:2px solid color-mix(in srgb,var(--g1) 25%,transparent);border-radius:14px}
+.hero{background:linear-gradient(140deg,var(--g1),var(--g2));color:#fff;text-align:center;padding:22px 14px}
+.hero .big{font-size:44px;font-weight:900}.hero .bar{height:14px;border-radius:7px;background:#ffffff4d;margin:10px 0}
+.hero .bar i{border-radius:7px;background:#ffe14d}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles div{border-radius:20px;padding:12px;color:#fff}.tiles b{display:block;font-size:20px;font-weight:900}
+.ico{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:none}
+.r{border-bottom:1px solid #8883}.r>.grow{flex:1;min-width:0}
+.bar{height:12px;border-radius:6px}.bar i{border-radius:6px}
+.donut{width:190px;height:190px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center}
+.donut div{width:122px;height:122px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center;font-weight:900}
+nav{border-radius:24px 24px 0 0;box-shadow:0 -6px 20px color-mix(in srgb,var(--g1) 18%,transparent)}
+nav button{background:none;border-radius:16px}nav span{display:block;font-size:22px}nav .on{background:color-mix(in srgb,var(--g1) 16%,transparent)}
+#plus{background:linear-gradient(135deg,#ffe14d,#ff9f43);box-shadow:0 8px 20px #ff9f4380}
+:root[data-theme=dark]{--bg:#150d2b;--ink:#f1ecff;--a:#b79cff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#150d2b;--ink:#f1ecff;--a:#b79cff}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal button{padding:6px 0;min-height:48px;font-size:12px;background:color-mix(in srgb,var(--g1) 9%,transparent);color:var(--ink)}.cal button.on{background:var(--g1);color:#fff}.cal small{display:block;font-size:10px}
+:root{--g1:#00707a;--g2:#1d4ed8;--a:var(--g1);--bg:color-mix(in srgb,var(--g1) 9%,#fff)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--a:color-mix(in srgb,var(--g1) 45%,#fff);--bg:color-mix(in srgb,var(--g1) 14%,#0c0c14)}}
+:root[data-theme=dark]{--a:color-mix(in srgb,var(--g1) 45%,#fff);--bg:color-mix(in srgb,var(--g1) 14%,#0c0c14)}
+#burger{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:12px;z-index:5;padding:8px 14px}main{padding-top:52px}
+#menu{width:92%;max-height:85vh}#menu div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#menu div button{padding:10px 2px;font-size:12px}#menu span{display:block;font-size:24px}
+</style></head><body><main id="m"></main><button id="plus" aria-label="Додати">+</button><nav id="n"></nav><button id="burger">☰ Меню</button><dialog id="menu"><div></div><button class="s" id="mclose">Закрити</button></dialog><dialog id="dlg"><p id="msg"></p><button id="yes">Гаразд</button> <button class="s" id="no">Скасувати</button></dialog>
+<script>
+const ask=(t,one)=>new Promise(ok=>{const d=$("dlg");$("msg").textContent=t;$("no").hidden=!!one;const end=v=>{d.close();ok(v)};$("yes").onclick=()=>end(true);$("no").onclick=()=>end(false);d.oncancel=()=>ok(false);d.showModal()}),say=t=>ask(t,true);
+let downloads=null,sample=null,busy='';
+const CATS={'Продукти':'#2a9d5c','Побутова хімія':'#3a86ff','Транспорт':'#f77f00','Здоров’я та аптека':'#e63963','Одяг і взуття':'#8e5cd9','Краса та догляд':'#ff6fb5','Розваги':'#00b4d8','Ресторани та кафе':'#c9a100','Тварини':'#a47148','Житло та комунальні':'#577590','Підписки':'#6a4c93','Інше':'#8a8f98'};
+const DICT={vollmilch:['Молоко незбиране',0],milch:['Молоко',0],brot:['Хліб',0],eier:['Яйця',0],'käse':['Сир',0],butter:['Масло',0],'gemüse':['Овочі',0],obst:['Фрукти',0],banane:['Банани',0],apfel:['Яблука',0],tomate:['Помідори',0],gurke:['Огірки',0],kartoffel:['Картопля',0],zwiebel:['Цибуля',0],joghurt:['Йогурт',0],quark:['Кисломолочний сир',0],sahne:['Вершки',0],hähnchen:['Курятина',0],hackfleisch:['Фарш',0],wurst:['Ковбаса',0],nudel:['Макарони',0],reis:['Рис',0],mehl:['Борошно',0],zucker:['Цукор',0],wasser:['Вода',0],saft:['Сік',0],kaffee:['Кава',0],schoko:['Шоколад',0],waschmittel:['Пральний засіб',1],spülmittel:['Засіб для посуду',1],toilettenpapier:['Туалетний папір',1],shampoo:['Шампунь',5],duschgel:['Гель для душу',5],zahnpasta:['Зубна паста',5],pfand:['Застава за тару',11]};
+let S={tx:[],budget:{},dict:{},drafts:[]},tab=0,month=new Date().toLocaleDateString('sv').slice(0,7),db,q='';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cents=s=>{s=String(s).replace(/[\s€]/g,'');if(s.includes(',')&&s.includes('.'))s=s.replace(s.lastIndexOf(',')>s.lastIndexOf('.')?/\./g:/,/g,'');else if(/^-?[1-9]\d{0,2}([.,]\d{3})+$/.test(s))s=s.replace(/[.,]/g,'');return Math.round(parseFloat(s.replace(',','.'))*100)||0};
+const eur=c=>(c/100).toLocaleString('uk-UA',{minimumFractionDigits:2})+' €';
+const dmy=d=>d?d.split('-').reverse().join('.'):'без дати',today=()=>new Date().toLocaleDateString('sv'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const store=(n,w)=>db.transaction(n,w?'readwrite':'readonly').objectStore(n);
+const save=()=>req(store('s',1).put(S,'s')).catch(e=>say('Не вдалося зберегти: '+e));
+const live=()=>S.tx.filter(t=>!t.del),sum=a=>a.reduce((s,t)=>s+t.cents,0);
+const budgetOf=m=>{const k=Object.keys(S.budget).filter(k=>k<=m).sort().pop();return k?S.budget[k]:0};
+function calc(m){const all=live(),keys=[...all.map(t=>t.date.slice(0,7)),...Object.keys(S.budget),m].sort();let [y,n]=keys[0].split('-').map(Number),carry=0;
+for(;;){const k=y+'-'+String(n).padStart(2,'0'),t=all.filter(t=>t.date.startsWith(k)),r={carry,budget:budgetOf(k),inc:sum(t.filter(t=>t.type=='i')),spent:sum(t.filter(t=>t.type=='x'))};
+r.total=r.carry+r.budget+r.inc;r.left=r.total-r.spent;if(k>=m)return r;carry=r.left;if(++n>12){n=1;y++}}}
+const ICO={'Продукти':'🛒','Побутова хімія':'🧽','Транспорт':'🚌','Здоров’я та аптека':'💊','Одяг і взуття':'👗','Краса та догляд':'💄','Розваги':'🎉','Ресторани та кафе':'☕','Тварини':'🐾','Житло та комунальні':'🏠','Підписки':'📺','Інше':'✨'};
+const opts=c=>Object.keys(CATS).map(k=>`<option ${k==c?'selected':''}>${k}</option>`).join('');
+const row=t=>`<div class="r"><span class="ico" style="background:${t.type=='i'?'#2fbf7133':(CATS[t.cat]||'#8a8f98')+'33'}">${t.type=='i'?'💰':ICO[t.cat]||'✨'}</span><span class="grow">${esc(t.name)}<br><small>${esc(t.orig&&t.orig!=t.name?t.orig+', ':'')}${dmy(t.date)} ${esc(t.shop)}${t.qty>1?', ×'+t.qty:''}</small></span><span style="white-space:nowrap">${t.type=='i'?'+':''}${eur(t.cents)}<button class="s" data-a="edit" data-id="${t.id}">✎</button><button class="s" data-a="del" data-id="${t.id}">✕</button></span></div>`;
+function bars(key,list){const g={};list.forEach(t=>g[key(t)]=(g[key(t)]||0)+t.cents);const max=Math.max(1,...Object.values(g));
+return Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div data-a="find" data-id="${esc(k)}"><div class="r"><span>${ICO[k]||''} ${esc(k)}</span><b>${eur(v)}</b></div><div class="bar"><i style="width:${Math.max(0,v/max*100)}%;background:${CATS[k]||'var(--a)'}"></i></div></div>`).join('')||'<small>Ще немає витрат.</small>'}
+function donut(list){let a=0;const all=sum(list);if(all<=0)return'';const p=Object.entries(CATS).map(([k,c])=>{const from=a;a+=Math.max(0,sum(list.filter(t=>t.cat==k)))/all*100;return`${c} ${from}% ${a}%`});return`<div class="donut" style="background:conic-gradient(${p})"><div>Витрати<br>${eur(all)}</div></div>`}
+function draftView(d){return`<section class="warn" data-d="${d.id}"><h2>Перевірте чек</h2>${d.error?`<p>${esc(d.error)}</p>`:''}
+<input data-f="shop" value="${esc(d.shop)}" placeholder="Магазин"><input type="date" data-f="date" value="${d.date}" class="${d.date?'':'warn'}">
+${d.items.map((i,n)=>`<div class="r" data-n="${n}"><span><small>${esc(i.orig)}</small><input data-f="name" value="${esc(i.name)}" class="${i.low?'warn':''}"><select data-f="cat">${opts(i.cat)}</select></span><span style="width:95px"><input data-f="price" inputmode="decimal" value="${(i.cents/100).toFixed(2)}"><input data-f="qty" inputmode="decimal" value="${i.qty}"><button class="s" data-a="rm">Прибрати</button></span></div>`).join('')}
+<p>Сума товарів: <b>${eur(sum(d.items))}</b>. На чеку: <b>${d.total==null?'не знайдено':eur(d.total)}</b></p>
+<button class="s" data-a="line">Додати товар</button> <button data-a="ok">Підтвердити</button> <button class="s" data-a="drop">Відхилити</button>
+<details><summary>Фото і текст</summary><img data-img="${d.id}" style="width:100%"><pre style="white-space:pre-wrap">${esc(d.text)}</pre></details></section>`}
+let day='';
+const upg=()=>{S.reg??=[];S.goals??=[];S.lim??={}};
+const due=()=>S.reg.filter(g=>!g.off&&g.from<=month&&!live().some(t=>t.reg==g.id&&t.date.startsWith(month)));
+const num=(id,ph,type)=>`<input id="${id}" placeholder="${ph}" ${type=='n'?'inputmode="decimal"':''}>`;
+function extra(h){const all=live().filter(t=>t.type=='x'),x=all.filter(t=>t.date.startsWith(month)),of=c=>sum(x.filter(t=>t.cat==c));
+if(tab==0){const res=sum(due()),saved=S.goals.reduce((s,g)=>s+g.saved,0),warn=Object.entries(S.lim).filter(([c,l])=>l>0&&of(c)>=l*.8).map(([c,l])=>`<p>${of(c)>l?'🚨 Перевищено':'⚠️ Майже вичерпано'} ліміт «${c}»: ${eur(of(c))} з ${eur(l)}</p>`).join('');
+h=h.replace('<div class="tiles">',`<section><h2>✨ Вільні гроші: ${eur(calc(month).left-res-saved)}</h2><small>Залишок мінус неоплачені платежі (${eur(res)}) і скарбнички (${eur(saved)})</small>${warn}</section><div class="tiles">`)}
+if(tab==3){const [y,m]=month.split('-').map(Number),n=new Date(y,m,0).getDate(),prev=new Date(y,m-2,15).toLocaleDateString('sv').slice(0,7),r=calc(month),tips=[];
+if(month==today().slice(0,7)){const d=+today().slice(8),f=sum(x.filter(t=>!t.reg))/d*n+sum(x.filter(t=>t.reg))+sum(due());tips.push(`🔮 Прогноз витрат на місяць: ${eur(Math.round(f))}. ${f>r.total?'Бюджету може не вистачити.':'Бюджету має вистачити.'}${d<7?' Дані лише за кілька днів, тому прогноз неточний.':''}`)}
+const cats=Object.keys(CATS).map(c=>[c,of(c),of(c)-sum(all.filter(t=>t.cat==c&&t.date.startsWith(prev)))]);
+const top=[...cats].sort((a,b)=>b[1]-a[1])[0],up=[...cats].sort((a,b)=>b[2]-a[2])[0];
+if(top[1]>0)tips.push(`🏆 Найбільше витрат: ${top[0]}, ${eur(top[1])}. Якщо скоротити на 10%, заощадите ${eur(Math.round(top[1]/10))}.`);
+if(up[2]>0&&all.some(t=>t.date.startsWith(prev)))tips.push(`📈 Найбільше зросла категорія «${up[0]}»: +${eur(up[2])} проти минулого місяця.`);
+const freq={};all.forEach(t=>freq[t.name]=(freq[t.name]||0)+1);const f=Object.entries(freq).sort((a,b)=>b[1]-a[1])[0];if(f&&f[1]>1)tips.push(`🔁 Найчастіше купуєте: ${esc(f[0])} (${f[1]} р.).`);
+const cells='<span></span>'.repeat((new Date(y,m-1,1).getDay()+6)%7)+Array.from({length:n},(_,i)=>{const d=month+'-'+String(i+1).padStart(2,'0'),s=sum(x.filter(t=>t.date==d));return`<button class="${d==day?'on':''}" data-a="day" data-id="${d}">${i+1}<small>${s?Math.round(s/100)+'€':''}</small></button>`}).join('');
+const list=x.filter(t=>t.date==day);
+h=h.replace('<section>',`<section><h2>🧠 Фінансовий аналіз</h2>${tips.map(t=>`<p>${t}</p>`).join('')||'Додайте витрати, щоб побачити висновки.'}</section><section><h2>📅 Календар</h2><div class="cal">${cells}</div>${list.length?`<h2>${dmy(day)}: ${eur(sum(list))}</h2>${list.map(row).join('')}`:''}</section><section>`)}
+if(tab==4)h=h.replace('<section><h2>Резервна копія',`<section><h2>🧹 Очищення</h2><button class="s" data-a="clearm">Очистити записи за ${month.slice(5)}.${month.slice(0,4)}</button><br><small>Їх можна відновити протягом 30 днів.</small><br><button style="background:#c01048" data-a="wipe">Очистити всі суми й дані</button><br><button class="s" data-a="undoall">Відновити все з «Нещодавно видалених»</button></section><section><h2>📧 Підсумок за ${month.slice(5)}.${month.slice(0,4)}</h2><button data-a="report">Зберегти звіт одним файлом</button></section><section><h2>💾 Пам’ять</h2><p id="mem">Рахую…</p><button class="s" data-a="nophoto">Видалити фото чеків за цей місяць</button><small>Суми й товари залишаться.</small></section><section><h2>🎨 Кольори</h2>${Object.keys(THEMES).map(k=>`<button style="margin:3px;background:linear-gradient(120deg,${THEMES[k]})" data-a="theme" data-id="${k}">${k}</button>`).join('')}<button class="s" data-a="mode">🌓 Світла / темна тема</button><p><b>Свої кольори</b></p>${[0,1].map(i=>`<label>${i?'Другий':'Перший'} колір<input type="color" data-col="${i}" value="${(S.theme=='own'?S.own:THEMES[S.theme]||THEMES['🌊 Океан'])[i]}" style="height:52px"></label>`).join('')}<small>Надто світлий колір трохи затемниться, щоб білий текст було видно.</small></section><section><h2>📌 Регулярні платежі</h2>${S.reg.map(g=>{const paid=x.some(t=>t.reg==g.id);return`<div class="r"><span>${esc(g.name)}<br><small>${g.day} числа, ${eur(g.cents)}, ${g.off?'призупинено':paid?'✅ оплачено':'очікується'}</small></span><span style="white-space:nowrap">${paid||g.off?'':`<button data-a="pay" data-id="${g.id}">Оплатити</button>`}<button class="s" data-a="pause" data-id="${g.id}">${g.off?'▶':'⏸'}</button><button class="s" data-a="regdel" data-id="${g.id}">✕</button></span></div>`}).join('')}${num('rn','Назва (оренда, інтернет)')}${num('rc','Сума, €','n')}${num('rd','День місяця','n')}<select id="rk">${opts('Житло та комунальні')}</select><button data-a="regadd">Додати платіж</button></section>
+<section><h2>🐷 Скарбнички</h2>${S.goals.map(g=>`<div data-g><div class="r"><b>${esc(g.name)}</b><span>${eur(g.saved)} з ${eur(g.target)} ${g.date?'до '+dmy(g.date):''}</span></div><div class="bar"><i style="width:${Math.min(100,g.saved/g.target*100)}%;background:#2fbf71"></i></div><input inputmode="decimal" placeholder="Сума, €"><button data-a="plus" data-id="${g.id}">Покласти</button> <button class="s" data-a="minus" data-id="${g.id}">Забрати</button> <button class="s" data-a="goaldel" data-id="${g.id}">Видалити</button></div>`).join('')}${num('gn','Нова ціль (відпустка)')}${num('gt','Бажана сума, €','n')}<input type="date" id="gd"><button data-a="goaladd">Створити ціль</button></section>
+<section><details><summary><b>🚦 Ліміти за категоріями</b></summary>${Object.keys(CATS).map(c=>`<label>${c}<input inputmode="decimal" data-lim="${c}" value="${S.lim[c]?(S.lim[c]/100).toFixed(2):''}" placeholder="Без ліміту"></label>`).join('')}</details></section><section><h2>Резервна копія`);
+return h}
+const THEMES={'🌊 Океан':['#00707a','#1d4ed8'],'🍓 Ягода':['#b4146e','#7c2ae8'],'🌅 Захід':['#c2410c','#be185d'],'🌿 Ліс':['#166534','#0f766e'],'💜 Лаванда':['#6d28d9','#9d4edd'],'🌸 Троянда':['#be185d','#db2777'],'🍒 Вишня':['#9f1239','#dc2626'],'🍫 Шоколад':['#78350f','#a16207'],'🌌 Ніч':['#1e1b4b','#4338ca'],'🖤 Графіт':['#1f2937','#4b5563']};
+function readable(x){let c=[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));while(.3*c[0]+.59*c[1]+.11*c[2]>130)c=c.map(v=>v*.9);return'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')}
+function paint(){const e=document.documentElement,t=S.theme=='own'?S.own:THEMES[S.theme];if(t){e.style.setProperty('--g1',t[0]);e.style.setProperty('--g2',t[1])}if(S.mode)e.dataset.theme=S.mode}
+function prices(){if(q.length<3)return'';const g={};live().filter(t=>t.type=='x'&&t.shop&&(t.name+' '+(t.orig||'')).toLowerCase().includes(q.toLowerCase())).forEach(t=>(g[t.shop]??=[]).push(t.cents/(t.qty||1)));
+const l=Object.entries(g).map(([s,a])=>[s,Math.round(a.reduce((x,y)=>x+y)/a.length),Math.round(Math.min(...a)),a.length]).sort((a,b)=>a[1]-b[1]);
+return l.length?`<h2>⚖️ Ціни за одиницю</h2>${l.map(([s,avg,min,n],i)=>`<div class="r"><span>${i==0&&l.length>1?'🥇 ':''}${esc(s)}<br><small>найнижча ${eur(min)}, покупок: ${n}</small></span><b>${eur(avg)}</b></div>`).join('')}<small>Вага й об’єм не враховуються: порівнюйте однакові упаковки.</small>`:''}
+let openR='';
+function archive(){const g={};live().filter(t=>t.receipt).forEach(t=>(g[t.receipt]??=[]).push(t));const l=Object.entries(g).sort((a,b)=>b[1][0].date.localeCompare(a[1][0].date));let mm='';
+return`<h2>🗄️ Архів чеків (${l.length})</h2>${l.map(([id,a])=>{const f=a[0],m=f.date.slice(5,7)+'.'+f.date.slice(0,4),head=m!=mm?`<h2>${mm=m}</h2>`:'',o=id==openR;return`${head}<section data-r="${id}"><div class="r" data-a="open" data-id="${id}"><span><b>${esc(f.shop||'Без магазину')}</b><br><small>${dmy(f.date)}, товарів: ${a.length}</small></span><b>${eur(sum(a))} ${o?'▲':'▼'}</b></div>${o?`<label>Магазин<input data-rf="shop" value="${esc(f.shop)}"></label><label>Дата<input type="date" data-rf="date" value="${f.date}"></label>${a.map(row).join('')}<img data-img="${id}" style="width:100%" alt=""><button class="s" data-a="delr" data-id="${id}">🗑️ Видалити весь чек</button>`:''}</section>`}).join('')||'<p>Підтверджені чеки з’являться тут.</p>'}`}
+async function quota(){const q=$('quota');if(!q)return;try{const{usage,quota:max}=await navigator.storage.estimate();const p=usage/max*100;q.textContent='📦 Пам’ять застосунку зайнята на '+(p<0.1?'менш ніж 0,1':p.toFixed(1).replace('.',','))+'% (оцінка браузера)'}catch{q.textContent='📦 Відсоток пам’яті тут недоступний'}}
+async function usage(){quota();const el=$('mem');if(!el)return;let p=0,n=0;for(const k of await req(store('img').getAllKeys())){p+=(await req(store('img').get(k))||'').length;n++}
+const mb=b=>(b/1048576).toFixed(2).replace('.',',')+' МБ',d=new Blob([JSON.stringify(S)]).size;el.textContent=`Записи: ${mb(d)}. Фото чеків (${n}): ${mb(p)}. Разом приблизно ${mb(d+p)}.`}
+function report(){const r=calc(month),t=live().filter(t=>t.date.startsWith(month)).sort((a,b)=>a.date.localeCompare(b.date)),x=t.filter(t=>t.type=='x'),money=c=>(c/100).toFixed(2).replace('.',','),line=a=>a.map(v=>'"'+String(v??'').replace(/^[=+@]/,"'$&").replace(/"/g,'""')+'"').join(';');
+const by=f=>{const g={};x.forEach(t=>g[f(t)]=(g[f(t)]||0)+t.cents);return Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([k,v])=>line([k,money(v)]))};
+return'\ufeff'+[line(['My Finance, підсумок за '+month.slice(5)+'.'+month.slice(0,4)]),...[['Бюджет',r.budget],['Перенесено',r.carry],['Надходження',r.inc],['Витрачено',r.spent],['Залишок',r.left]].map(([k,v])=>line([k,money(v)])),'','За категоріями',...by(t=>t.cat),'','За магазинами',...by(t=>t.shop||'Без магазину'),'',line(['Дата','Тип','Назва','Оригінал','Магазин','Категорія','Кількість','Сума']),...t.map(t=>line([dmy(t.date),t.type=='i'?'дохід':'витрата',t.name,t.orig,t.shop,t.cat,t.qty||1,money(t.cents)]))].join('\n')}
+const MENU=[['🏠','Головна',0],['🧾','Додати чеки',1,'Багато фото'],['🗄️','Архів чеків',1,'Архів чеків'],['🛍️','Покупки',2],['🏪','Магазини',3,'Мої магазини'],['📝','З нотаток',-1],['📅','Календар',3,'Календар'],['🧠','Аналіз',3,'Фінансовий аналіз'],['💰','Доходи',4,'Доходи'],['📌','Платежі',4,'Регулярні платежі'],['🐷','Скарбнички',4,'Скарбнички'],['🚦','Ліміти',4,'Ліміти за'],['📧','Звіт місяця',4,'Підсумок за'],['💾','Пам’ять',4,'Пам’ять'],['🛟','Копія',4,'Резервна копія'],['🎨','Кольори',4,'Кольори'],['♻️','Видалені',4,'Нещодавно видалені'],['🧹','Очистити',4,'Очищення']];
+$('burger').onclick=()=>{$('menu').querySelector('div').innerHTML=MENU.map((m,i)=>`<button data-go="${i}"><span>${m[0]}</span>${m[1]}</button>`).join('');$('menu').showModal()};
+$('mclose').onclick=()=>$('menu').close();
+$('menu').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const[,,t,title]=MENU[b.dataset.go];$('menu').close();if(t<0)return form({type:'x'});tab=t;render();if(!title)return scrollTo(0,0);const el=[...$('m').querySelectorAll('h2,summary')].find(x=>x.textContent.includes(title));if(el){const d=el.closest('details');if(d)d.open=true;el.scrollIntoView();scrollBy(0,-60)}});
+let question='',answer='';
+async function askAI(){question=$('aiq').value.trim();if(!question)return say('Напишіть запитання');if(!sample)return say('Помічник тут недоступний. Відкрийте застосунок у Claude під своїм акаунтом.');answer='⏳ Думаю…';render();
+const m=calc(month),data={today:today(),month,summary_cents:m,limits_cents:S.lim,goals:S.goals.map(g=>({name:g.name,saved:g.saved,target:g.target})),unpaid:due().map(g=>({name:g.name,cents:g.cents})),purchases:live().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,300).map(t=>[t.date,t.type,t.name,t.shop,t.cat,t.cents])};
+try{const j=await sample.json(`Ти фінансовий помічник. Відповідай українською, коротко, лише на основі даних (суми в центах, показуй у євро). Якщо даних бракує, скажи. Поверни JSON {"answer":"..."}.\nДані: ${JSON.stringify(data)}\nЗапитання: ${question}`);answer=String(j.answer||'Немає відповіді')}catch(e){answer=e.code=='rate_limited'?'Досягнуто ліміту Claude. Спробуйте пізніше.':'Не вдалося отримати відповідь. Спробуйте ще раз.'}render()}
+function render(){upg();paint();const r=calc(month),mt=live().filter(t=>t.date.startsWith(month)),x=mt.filter(t=>t.type=='x'),pct=r.total>0?r.spent/r.total*100:r.spent?100:0;
+const pick=`<input type="month" id="mon" value="${month}">`;let h='';
+if(tab==0)h=pick+`<button data-a="backup" style="width:100%">💾 Зберегти копію всіх даних</button><p id="quota"></p><section class="hero">Залишилося<div class="big">${eur(r.left)}</div><div class="bar"><i style="display:block;height:100%;width:${Math.min(100,pct)}%;${pct>=80?'background:#fff':''}"></i></div>${pct>100?'🚨 Бюджет перевищено':pct>=80?'⚠️ Використано '+Math.round(pct)+'% бюджету':'Використано '+Math.round(pct)+'% бюджету'}</section>
+<div class="tiles">${[['💼 Бюджет',r.budget,'#6c3bf4'],['🔁 Перенесено',r.carry,'#087f8c'],['💰 Надходження',r.inc,'#16834a'],['🏦 Доступно',r.total,'#2563d9'],['💸 Витрачено',r.spent,'#c92c6d'],['🛒 Продукти',sum(x.filter(t=>t.cat=='Продукти')),'#b45309'],['📅 Сьогодні',sum(live().filter(t=>t.type=='x'&&t.date==today())),'#8e3bb8']].map(([a,v,c])=>`<div style="background:${c}">${a}<b>${eur(v)}</b></div>`).join('')}</div>
+<section><h2>Куди йдуть гроші</h2>${donut(x)}${bars(t=>t.cat,x)}</section><section><h2>Останні покупки</h2>${x.slice(-5).reverse().map(row).join('')||'🛍️ Натисніть +, щоб додати першу покупку.'}</section>`;
+if(tab==1)h=`<h1>Чеки</h1><section><h2>📸 Багато фото одразу</h2><p>Фото читаються прямо на телефоні. Безкоштовно й без лімітів.</p><input type="file" id="many" accept="image/*" multiple><p><b>${esc(busy)}</b></p>${missed.length&&!busy.startsWith('⏳')?`<button data-a="retry">🔄 Повторити непрочитані (${missed.length})</button>`:''}${S.drafts.length>1?`<button data-a="okall">✅ Підтвердити всі без сумнівів</button>`:''}</section><section><h2>Або вставте текст</h2><p>Відкрийте фото чека в «Фото», виділіть увесь текст, скопіюйте та вставте сюди. Кілька чеків розділіть рядком ---</p><textarea id="rtext" rows="6"></textarea><label>Фото чека (необов’язково, для одного чека)<input type="file" id="photo" accept="image/*"></label><button data-a="scan">Розібрати чек</button></section>${S.drafts.slice(0,3).map(draftView).join('')}${S.drafts.length>3?`<p>Ще в черзі: ${S.drafts.length-3}</p>`:''}`;
+if(tab==2)h=`<h1>Покупки</h1><input id="q" placeholder="Назва, магазин, категорія, дата" value="${esc(q)}"><button data-a="group">${grouped?'📋 Показати список':'🗂️ Згрупувати товари'}</button><section id="list">${found()}</section>`;
+if(tab==3)h=pick+`${shopStats()}<section><h2>Дні</h2>${bars(t=>dmy(t.date),x)}</section><section><h2>Місяці</h2>${bars(t=>t.date.slice(5,7)+'.'+t.date.slice(0,4),live().filter(t=>t.type=='x'))}</section>`;
+if(tab==4){const trash=S.tx.filter(t=>t.del);h=pick+`<section><h2>Бюджет місяця, €</h2><input id="bud" inputmode="decimal" value="${(r.budget/100).toFixed(2)}"><small>Діє й далі, доки не зміните.</small></section><section><h2>Доходи</h2>${mt.filter(t=>t.type=='i').map(row).join('')}<button data-a="inc">Додати дохід</button></section>
+<section><h2>Резервна копія</h2><button data-a="backup">Зберегти копію</button> <button class="s" data-a="csv">CSV для Excel</button><label>Відновити з файлу<input type="file" id="rest" accept=".json"></label></section><section><h2>Нещодавно видалені (30 днів)</h2>${trash.map(t=>`<div class="r">${esc(t.name)} ${eur(t.cents)}<span><button class="s" data-a="undo" data-id="${t.id}">Відновити</button><button class="s" data-a="kill" data-id="${t.id}">Стерти</button></span></div>`).join('')||'<small>Порожньо.</small>'}</section>`}
+if(tab==1)h+=archive();$('m').innerHTML=extra(h);usage();$('n').innerHTML=['Головна','Чеки','Покупки','Аналітика','Бюджет'].map((t,i)=>`<button class="${i==tab?'on':''}" data-a="tab" data-id="${i}"><span>${['🏠','🧾','🛍️','📊','👛'][i]}</span>${t}</button>`).join('');
+document.querySelectorAll('[data-img]').forEach(async e=>e.src=await req(store('img').get(e.dataset.img))||'')}
+let grouped=true;
+function groups(l){return Object.keys(CATS).map(c=>{const t=l.filter(x=>x.cat==c);if(!t.length)return'';const g={};t.forEach(x=>(g[x.name.trim().toLowerCase()]??=[]).push(x));
+return`<details open><summary class="r"><b>${ICO[c]} ${c}</b><b>${eur(sum(t))}</b></summary>${Object.values(g).sort((a,b)=>sum(b)-sum(a)).map(a=>`<div class="r" data-a="find" data-id="${esc(a[0].name)}"><span>${esc(a[0].name)}<br><small>покупок: ${a.length}, кількість: ${+a.reduce((s,x)=>s+(x.qty||1),0).toFixed(3)}, ${esc([...new Set(a.map(x=>x.shop).filter(Boolean))].join(', '))}</small></span><b>${eur(sum(a))}</b></div>`).join('')}</details>`}).join('')}
+function found(){const s=q.toLowerCase(),l=live().filter(t=>t.type=='x'&&[t.name,t.orig,t.shop,t.cat,dmy(t.date),(t.cents/100).toFixed(2).replace('.',',')].join(' ').toLowerCase().includes(s)).sort((a,b)=>b.date.localeCompare(a.date));
+if(grouped)return`<p>Разом <b>${eur(sum(l))}</b></p>`+groups(l);
+return prices()+`<p>Записів: ${l.length}, разом <b>${eur(sum(l))}</b></p>`+l.slice(0,200).map(row).join('')}
+function lookup(o){const s=o.toLowerCase(),hit=S.dict[s]||DICT[Object.keys(DICT).find(k=>s.includes(k))];return hit?{name:hit[0],cat:typeof hit[1]=='number'?Object.keys(CATS)[hit[1]]:hit[1]}:{name:o,cat:'Інше',low:true}}
+function parseReceipt(text,conf){const L=text.split('\n').map(s=>s.trim()).filter(Boolean),items=[],names=[];let total=null,m;
+const shop=['Lidl','Aldi','Netto','Rewe','Edeka','Penny','Kaufland','Rossmann','dm-drogerie','Action'].find(s=>new RegExp('\\b'+s+'\\b','i').test(text))||L[0]||'';
+for(const l of L){if(/summe|zu zahlen|gesamtbetrag|total/i.test(l)&&(m=l.match(/-?(?:\d{1,3}(?:\.\d{3})+,\d{2}|\d+[,.]\d{2})/))){total=cents(m[0]);break}
+if(m=l.match(/^(\d+)\s*(?:stk\.?)?\s*[x×*]\s*\d+[,.]\d{2}/i)){if(items.length)items.at(-1).qty=+m[1];continue}
+if((m=l.match(/^(-?(?:\d{1,3}(?:\.\d{3})+,\d{2}|\d+[,.]\d{2}))\s*(?:€|EUR)?\s*[AB]?$/i))&&names.length){const o=names.shift();items.push({orig:o,...lookup(o),cents:cents(m[1]),qty:1,low:true});continue}
+m=l.match(/^(.*[a-zäöüß].*?)\s+(-?(?:\d{1,3}(?:\.\d{3})+,\d{2}|\d+[,.]\d{2}))\s*-?\s*(?:€|EUR)?\s*[AB]?\s*\*?$/i);if(!m&&/[a-zäöü]{3}/i.test(l)&&l!=shop&&!/\/kg|str\.|straße|\d{5}|eur$|mwst|steuer|tel|uhr/i.test(l))names.push(l);if(!m||/mwst|steuer|brutto|netto|gegeben|rückgeld|karte|visa/i.test(l))continue;
+let o=m[1],qty=1,k=o.match(/\s+\d+[,.]\d{2}\s*[x×]\s*(\d+)$/i);if(k){qty=+k[1];o=o.slice(0,k.index)}
+let c=cents(m[2]);if(/\d[,.]\d{2}\s*-/.test(l)||/rabatt|coupon/i.test(o))c=-Math.abs(c);const f=lookup(o);items.push({orig:o,...f,cents:c,qty,low:f.low||conf<75})}
+const d=text.match(/\b(\d{2})\.(\d{2})\.(20\d{2}|\d{2})\b/);return{shop,date:d?`${d[3].length==2?'20':''}${d[3]}-${d[2]}-${d[1]}`:'',items,total,text}}
+let missed=[];
+async function scanMany(files){if(busy.startsWith('⏳'))return;let done=0,fail=0,w;missed=[];busy='⏳ Готую розпізнавання…';render();
+try{w=await Tesseract.createWorker('deu')}catch{missed=files;busy='Не вдалося запустити розпізнавання. Для першого разу потрібен інтернет.';return render()}
+for(let n=0;n<files.length;n++){busy=`⏳ Чек ${n+1} з ${files.length}. Готово: ${done}, помилок: ${fail}`;render();
+try{const b=await createImageBitmap(files[n]),k=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);const img=c.toDataURL('image/jpeg',.8),{data}=await w.recognize(img),id=uid();await req(store('img',1).put(img,id));S.drafts.push({id,...parseReceipt(data.text,data.confidence)});done++;await save()}
+catch{fail++;missed.push(files[n])}}
+await w.terminate();busy=`Готово: ${done}, помилок: ${fail}.`;render()}
+async function addReceipts(){const parts=$('rtext').value.split(/^\s*-{3,}\s*$/m).filter(s=>s.trim()),f=$('photo').files[0];if(!parts.length)return say('Спочатку вставте текст чека');
+let img='';if(f&&parts.length==1)try{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.75)}catch{await say('Фото не вдалося прочитати, чек буде без нього')}
+for(const p of parts){const id=uid();if(img)await req(store('img',1).put(img,id));S.drafts.push({id,...parseReceipt(p,100)})}await save();render()}
+const MON=['січ','лют','берез','квіт','трав','черв','лип','серп','верес','жовт','листоп','груд'];
+const SHOPS=[[/нето|netto/i,'Netto'],[/мікс маркет|mix ?markt/i,'Mix Markt'],[/(^|\s)(дм|dm)(\s|$)/i,'dm'],[/росс?ман|rossmann/i,'Rossmann'],[/кауфленд|kaufland/i,'Kaufland'],[/едека|edeka/i,'Edeka'],[/(^|\s)мак(\s|$)|мак ?дональ|mcdonald/i,"McDonald's"],[/лідл|lidl/i,'Lidl'],[/альді|aldi/i,'Aldi']];
+const KEYS=[[/поїзд|дорога|квиток|автобус/i,'Транспорт'],[/лікарн|таблетк|аптек/i,'Здоров’я та аптека'],[/глювайн|ярмар|перекус|кафе|пекарн|брецк|(^|\s)мак(\s|$)|мак ?дональ|mcdonald/i,'Ресторани та кафе'],[/телеком|telekom/i,'Підписки'],[/журнал/i,'Розваги'],[/(^|\s)(дм|dm)(\s|$)|росс?ман|rossmann/i,'Краса та догляд'],[/нето|netto|mix ?markt|kaufland|маркет|кауфленд|лідл|альді|булка|(^|\s)сок(\s|$)|вода/i,'Продукти']];
+function parseNotes(text,date=today()){let shop='';const out=[],N=String.raw`(\d{1,3}(?:[ .]\d{3})+(?:,\d{1,2})?|\d+(?:[,.]\d{1,2})?)`,C=String.raw`\s*(?:€|євро|eur)?`;
+for(let p of text.split(/[\n;]+|,(?!\d)/)){p=p.trim().replace(/^[-•*]?\s*\[[ xх]?\]\s*|^[-•*]\s+/i,'');if(!p)continue;
+let m=p.match(/^(\d{1,2})(?:\.(\d{1,2})(?:\.(\d{4}))?|\s+([а-яіїє]+))$/i);
+if(m){const n=m[2]?+m[2]:MON.findIndex(x=>m[4].toLowerCase().startsWith(x))+1;if(n){date=`${m[3]||date.slice(0,4)}-${String(n).padStart(2,'0')}-${m[1].padStart(2,'0')}`;continue}}
+let amount,name;if(m=p.match(new RegExp('^'+N+C+String.raw`\s*([^\d\s.,€].*)$`,'i'))){amount=m[1];name=m[2]}else if(m=p.match(new RegExp(N+C+'$','i'))){amount=m[1];name=p.slice(0,m.index).replace(/[\s—–:-]+$/,'')||'Покупка'}else{shop=p;continue}
+name=name.replace(/^[\s—–:-]+/,'').trim();const l=name.toLowerCase(),inc=/минул|залишок/.test(l),cat=Object.keys(CATS).find(c=>l.includes(c.toLowerCase()))||KEYS.find(k=>k[0].test(l))?.[1]||lookup(name).cat;
+out.push({type:inc?'i':'x',name:inc?'Залишок з минулого місяця':name,cents:cents(amount),cat,shop:inc?'':SHOPS.find(s=>s[0].test(l))?.[1]||shop,date})}
+return out}
+let allShops=false;
+function shopStats(){const x=live().filter(t=>t.type=='x'&&(allShops||t.date.startsWith(month))),total=sum(x),g={};x.filter(t=>t.shop).forEach(t=>(g[t.shop]??=[]).push(t));
+return`<section><h2>🏪 Мої магазини</h2><button class="s" data-a="allshops">${allShops?'За весь час. Показати місяць':'За місяць. Показати весь час'}</button>${Object.entries(g).sort((a,b)=>sum(b[1])-sum(a[1])).map(([s,a])=>{const v=new Set(a.map(t=>t.receipt||t.id)).size,p=sum(a)/total*100;return`<div data-a="find" data-id="${esc(s)}"><div class="r"><span><b>${esc(s)}</b><br><small>покупок: ${v}, середня: ${eur(Math.round(sum(a)/v))}, ${Math.round(p)}% витрат</small></span><b>${eur(sum(a))}</b></div><div class="bar"><i style="width:${Math.max(0,p)}%;background:var(--g1)"></i></div></div>`}).join('')||'<p>Ще немає покупок із магазином.</p>'}</section>`}
+function form(t){const inc=t.type=='i';$('m').innerHTML=`<section><h2>${inc?'Дохід':'Витрата'}</h2>${t.id||inc?'':'<textarea id="note" rows="4" placeholder="Або вставте нотатку: Lidl, 23 грудня, продукти — 34,50 €"></textarea><button data-a="note">Розібрати нотатку</button>'}
+<input id="fn" placeholder="${inc?'Джерело':'Назва'}" value="${esc(t.name)}"><input id="fc" inputmode="decimal" placeholder="Сума, €" value="${t.cents?(t.cents/100).toFixed(2):''}"><input id="fd" type="date" value="${t.date||today()}"><input id="fs" placeholder="${inc?'Коментар':'Магазин'}" value="${esc(t.shop)}">${inc?'':`<select id="fk">${opts(t.cat||'Продукти')}</select><input id="fp" placeholder="Спосіб оплати" value="${esc(t.pay)}"><input id="fm" placeholder="Примітка" value="${esc(t.memo)}">`}
+<button data-a="put" data-id="${t.id||''}" data-type="${t.type}">Зберегти</button> <button class="s" data-a="back">Скасувати</button></section>`;scrollTo(0,0)}
+async function share(name,data){const f=new File([data],name,{type:name.endsWith('.json')?'application/json':'text/csv'});if(navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,id,type}=b.dataset,t=S.tx.find(t=>t.id==id),d=S.drafts.find(d=>d.id==b.closest('[data-d]')?.dataset.d);
+if(a=='tab'){tab=+id}else if(a=='back'){}else if(a=='edit')return form(t);else if(a=='inc')return form({type:'i'});else if(a=='find'){q=id;tab=2;grouped=false}else if(a=='group')grouped=!grouped;
+else if(a=='del'){if(!await ask('Перемістити в «Нещодавно видалені»?'))return;t.del=Date.now()}else if(a=='undo')delete t.del;
+else if(a=='kill'){if(!await ask('Стерти назавжди?'))return;S.tx=S.tx.filter(x=>x!=t)}
+else if(a=='put'){const c=cents($('fc').value);if(c<=0||!$('fd').value)return say('Вкажіть суму і дату');const v={type,cents:c,date:$('fd').value,name:$('fn').value||(type=='i'?'Дохід':'Покупка'),shop:$('fs').value,cat:$('fk')?.value,pay:$('fp')?.value,memo:$('fm')?.value};t?Object.assign(t,v):S.tx.push({id:uid(),...v});month=v.date.slice(0,7)}
+else if(a=='note'){const l=parseNotes($('note').value,$('fd').value||today());if(!l.length)return say('Не знайшла сум у тексті');if(!await ask(`Витрат: ${l.filter(o=>o.type=='x').length}, на суму ${eur(sum(l.filter(o=>o.type=='x')))}. ${l.some(o=>live().some(t=>t.date==o.date&&t.name==o.name&&t.cents==o.cents))?'УВАГА: частина цих записів уже є. Вони додадуться вдруге. ':''}Надходжень: ${eur(sum(l.filter(o=>o.type=='i')))}\n\n`+l.map(o=>`${dmy(o.date)} ${o.shop} ${o.name}: ${eur(o.cents)} (${o.cat})`).join('\n')+'\n\nДодати?'))return;l.forEach(o=>S.tx.push({id:uid(),...o}));month=l[0].date.slice(0,7)}
+else if(a=='scan')return addReceipts();else if(a=='day')day=id;
+else if(a=='regadd'){const c=cents($('rc').value),d=+$('rd').value;if(!$('rn').value||c<=0||!(d>=1&&d<=31))return say('Вкажіть назву, суму і день від 1 до 31');S.reg.push({id:uid(),name:$('rn').value,cents:c,day:d,cat:$('rk').value,from:month})}
+else if(a=='pay'){const g=S.reg.find(g=>g.id==id),[y,m]=month.split('-').map(Number),d=month+'-'+String(Math.min(g.day,new Date(y,m,0).getDate())).padStart(2,'0');if(!await ask(`Ви справді оплатили ${g.name}, ${eur(g.cents)}?`))return;S.tx.push({id:uid(),type:'x',reg:id,name:g.name,cents:g.cents,cat:g.cat,shop:'',date:d})}
+else if(a=='pause'){const g=S.reg.find(g=>g.id==id);g.off=!g.off}
+else if(a=='regdel'){if(!await ask('Видалити майбутні повторення? Оплачені записи залишаться в історії.'))return;S.reg=S.reg.filter(g=>g.id!=id)}
+else if(a=='goaladd'){const c=cents($('gt').value);if(!$('gn').value||c<=0)return say('Вкажіть назву і суму цілі');S.goals.push({id:uid(),name:$('gn').value,target:c,saved:0,date:$('gd').value,log:[]})}
+else if(a=='plus'||a=='minus'){const g=S.goals.find(g=>g.id==id),c=cents(b.closest('[data-g]').querySelector('input').value);if(c<=0||(a=='minus'&&c>g.saved))return say('Перевірте суму');g.saved+=a=='plus'?c:-c;g.log.push({date:today(),cents:a=='plus'?c:-c})}
+else if(a=='goaldel'){if(!await ask('Видалити ціль назавжди? Гроші з неї знову стануть вільними.'))return;S.goals=S.goals.filter(g=>g.id!=id)}
+else if(a=='theme')S.theme=id;
+else if(a=='mode'){const e=document.documentElement,dark=e.dataset.theme?e.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;S.mode=dark?'light':'dark'}
+else if(a=='open')openR=openR==id?'':id;
+else if(a=='delr'){const l=live().filter(t=>t.receipt==id);if(!await ask(`Перемістити чек (записів: ${l.length}) у «Нещодавно видалені»?`))return;l.forEach(t=>t.del=Date.now())}
+else if(a=='retry')return scanMany(missed);
+else if(a=='okall'){const key=(d,s,c)=>[d,s,c].join('|'),seen=new Set(live().filter(t=>t.receipt).map(t=>key(t.date,t.shop,t.rsum)));
+const good=S.drafts.filter(d=>{const s=sum(d.items),k=key(d.date,d.shop,s);if(!d.date||!d.items.length||d.total!==s||d.items.some(i=>i.low)||seen.has(k))return false;seen.add(k);return true});
+if(!good.length)return say('Немає чеків без сумнівів. Перевірте їх по одному.');if(!await ask(`Підтвердити чеків: ${good.length}? Решта залишиться на перевірку.`))return;
+good.forEach(d=>d.items.forEach(i=>{const{low,...v}=i;S.tx.push({...v,id:uid(),type:'x',date:d.date,shop:d.shop,receipt:d.id,rsum:sum(d.items)})}));S.drafts=S.drafts.filter(d=>!good.includes(d));month=good.at(-1).date.slice(0,7)}
+else if(a=='report')return share(`myfinance-zvit-${month}.csv`,report());
+else if(a=='nophoto'){const ids=[...new Set(live().filter(t=>t.receipt&&t.date.startsWith(month)).map(t=>t.receipt))];if(!ids.length)return say('За цей місяць немає чеків');if(!await ask(`Видалити фото чеків (${ids.length}) за цей місяць? Фото не відновити без резервної копії.`))return;for(const i of ids)await req(store('img',1).delete(i))}
+else if(a=='clearm'){const l=live().filter(t=>t.date.startsWith(month));if(!l.length)return say('За цей місяць немає записів');if(!await ask(`Перемістити записів: ${l.length} у «Нещодавно видалені»? Залишки наступних місяців перерахуються. Бюджет не зміниться.`))return;l.forEach(t=>t.del=Date.now())}
+else if(a=='undoall'){S.tx.forEach(t=>delete t.del)}
+else if(a=='wipe'){if(!await ask('Очистити всі доходи, витрати, бюджети, чеки, фото, платежі, скарбнички й ліміти? Спершу збережіть резервну копію.'))return;if(!await ask('Це назавжди. Без резервної копії відновити не вийде. Точно очистити?'))return;S={tx:[],budget:{},drafts:[],reg:[],goals:[],lim:{},dict:S.dict,theme:S.theme,own:S.own,mode:S.mode};await req(store('img',1).clear());missed=[];busy='';openR='';q=''}
+else if(a=='allshops')allShops=!allShops;
+else if(a=='ai')return askAI();
+else if(a=='rm')d.items.splice(b.closest('[data-n]').dataset.n,1);else if(a=='line')d.items.push({orig:'',name:'',cat:'Продукти',cents:0,qty:1});
+else if(a=='drop'){if(!await ask('Відхилити цей чек?'))return;S.drafts=S.drafts.filter(x=>x!=d);store('img',1).delete(d.id)}
+else if(a=='ok'){if(!d.date||!d.items.length)return say('Потрібні дата і хоча б один товар');const s=sum(d.items);
+if(S.tx.some(x=>!x.del&&x.receipt!=d.id&&x.date==d.date&&x.shop==d.shop&&x.rsum==s)&&!await ask('Схожий чек уже є. Додати ще раз?'))return;
+if(d.total!=null&&d.total!=s&&!await ask('Сума товарів не збігається з чеком. Все одно зберегти?'))return;
+d.items.forEach(i=>{const{low,...v}=i;S.tx.push({...v,id:uid(),type:'x',date:d.date,shop:d.shop,receipt:d.id,rsum:s});if(i.orig&&i.name!=i.orig)S.dict[i.orig.toLowerCase()]=[i.name,i.cat]});month=d.date.slice(0,7);S.drafts=S.drafts.filter(x=>x!=d)}
+else if(a=='backup'){const img={};for(const k of await req(store('img').getAllKeys()))img[k]=await req(store('img').get(k));return share(`myfinance-${today()}.json`,JSON.stringify({app:'myfinance',v:1,S,img}))}
+else if(a=='csv')return share('myfinance.csv','\ufeffДата;Тип;Назва;Оригінал;Магазин;Категорія;Кількість;Сума\n'+live().map(t=>[dmy(t.date),t.type=='i'?'дохід':'витрата',t.name,t.orig,t.shop,t.cat,t.qty||1,(t.cents/100).toFixed(2).replace('.',',')].map(v=>'"'+String(v??'').replace(/^[=+@]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\n'));
+await save();render()});
+document.addEventListener('change',async e=>{const el=e.target,f=el.dataset.f,box=el.closest('[data-d]');
+if(el.id=='mon'&&el.value){month=el.value;render()}else if(el.id=='bud'){S.budget[month]=cents(el.value);await save();render()}
+else if(el.dataset.rf){const k=el.dataset.rf;if(k=='date'&&!el.value)return render();const id=el.closest('[data-r]').dataset.r;live().filter(t=>t.receipt==id).forEach(t=>t[k]=el.value);await save();render()}
+else if(el.dataset.col){const c=[...(S.theme=='own'?S.own:THEMES[S.theme]||THEMES['🌊 Океан'])];c[el.dataset.col]=readable(el.value);S.own=c;S.theme='own';await save();render()}
+else if(el.dataset.lim){S.lim[el.dataset.lim]=cents(el.value);await save()}
+else if(el.id=='many')scanMany([...el.files]);
+else if(el.id=='rest'){try{const j=JSON.parse(await el.files[0].text());if(j.app!='myfinance'||j.v!=1||!Array.isArray(j.S?.tx)||[...j.S.tx,...j.S.drafts,...(j.S.reg||[]),...(j.S.goals||[])].some(x=>!/^\w+$/.test(x.id)||/["<>]/.test(x.date)))throw 0;if(!await ask('Замінити всі поточні дані копією?'))return;await req(store('img',1).clear());for(const[k,v]of Object.entries(j.img))await req(store('img',1).put(v,k));S=j.S;await save();render()}catch{await say('Цей файл не є копією My Finance або пошкоджений')}}
+else if(f&&box){const d=S.drafts.find(d=>d.id==box.dataset.d),n=el.closest('[data-n]')?.dataset.n,o=n==null?d:d.items[n];if(f=='price')o.cents=cents(el.value);else if(f=='qty')o.qty=parseFloat(el.value.replace(',','.'))||1;else o[f]=el.value;await save()}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('list').innerHTML=found()}});
+$('plus').onclick=()=>form({type:'x'});
+(async()=>{const o=indexedDB.open('myfinance',1);o.onupgradeneeded=()=>{o.result.createObjectStore('s');o.result.createObjectStore('img')};db=await req(o);S=await req(store('s').get('s'))||S;
+const n=S.tx.length;S.tx=S.tx.filter(t=>!t.del||Date.now()-t.del<2592e6);if(n!=S.tx.length)save();render();navigator.storage?.persist?.();navigator.storage?.persist?.();navigator.serviceWorker?.register('sw.js')})();
+</script></body></html>
